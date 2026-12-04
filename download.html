@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Download | MMQ</title>
+<link rel="stylesheet" href="css/style.css?v=20261204-7" />
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">Skip to main content</a>
+<div id="header" class="clearfix">
+  <div id="logo-wrapper">
+    <h1 id="site-name"><a href="index.html" title="Home"><span>MMQ</span></a></h1>
+    <div id="site-slogan">for meat quality determination</div>
+  </div>
+  <nav id="menu">
+    <form class="search-block-form container-inline" action="search.html" method="get" id="search">
+      <div class="form-item">
+        <label for="edit-keys">Search this site:</label>
+        <input title="Enter the terms you wish to search for." type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+      </div>
+      <input type="submit" id="edit-submit" value="Search" class="form-submit" />
+    </form>
+  </nav>
+</div>
+<div class="with-both-sidebars">
+  <div class="layout-columns clearfix">
+    <div class="region-sidebar-first"><div>
+      <nav id="block-mmq">
+        <h2>MMQ</h2>
+        <ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="download.html" class="active">Download</a></li>
+<li><a href="imaging.html">Taking images</a></li>
+<li><a href="help.html">Help</a></li>
+</ul>
+      </nav>
+      <nav id="block-manual">
+        <h2>Manual</h2>
+        <ul>
+<li><a href="login.html">Log in</a></li>
+<li><a href="parameters.html">Parameters</a></li>
+<li><a href="calibration.html">Calibration</a></li>
+<li><a href="measure.html">Measurement</a></li>
+<li><a href="export.html">Export</a></li>
+</ul>
+      </nav>
+      <nav id="block-species">
+        <h2>Species</h2>
+        <ul>
+<li class="leaf"><a href="pig.html">Pig (1)</a></li>
+<li class="leaf"><a href="cattle.html">Cattle (1)</a></li>
+<li class="leaf"><a href="sheep.html">Sheep (1)</a></li>
+<li class="leaf"><a href="chicken.html">Chicken (1)</a></li>
+</ul>
+      </nav>
+      <div id="block-user">
+        <h2 class="title">User login</h2>
+        <div class="content">
+          <form class="user-login-form" id="user-login-form" action="#" method="post">
+            <div class="form-item">
+              <label for="edit-name" class="form-required">Username</label><br />
+              <input class="form-text" type="text" id="edit-name" name="name" size="15" maxlength="60" required="required" />
+            </div>
+            <div class="form-item">
+              <label for="edit-pass" class="form-required">Password</label><br />
+              <input class="form-text" type="password" id="edit-pass" name="pass" size="15" maxlength="128" required="required" />
+            </div>
+            <div class="form-actions">
+              <input type="submit" value="Log in" class="form-submit" />
+            </div>
+          </form>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
+          <div id="login-msg"></div>
+        </div>
+      </div>
+    </div></div>
+    <div id="main">
+      
+      <div class="inner">
+        <a id="main-content"></a>
+        <div class="breadcrumb"><a href="index.html">Home</a></div>
+        <h1><span>Download</span></h1>
+<div class="page-body">
+
+<p>MMQ, Version 1.0.<br />
+<a href="MMQ-user-manual.pdf">User manual (PDF)</a><br />
+The PDF file is in Chinese.</p>
+<p>Before using the software please read:<br />
+<a href="imaging.html">Taking images</a><br />
+<a href="help.html">Help</a></p>
+<h2>How to start</h2>
+<p>Double-click the executable, or right-click it and choose <b>Run as administrator</b>. The log-in window opens. See <a href="login.html">Log in</a>.</p>
+<p>The printed manual also refers to the program file as the multifunctional meat-quality executable. In this distribution folder the file name is <b>MMQ Determination Software.exe</b>.</p>
+<h2>Computer</h2>
+<ul>
+  <li>CPU: Intel Core i5 or higher</li>
+  <li>Memory: 8 GB or more</li>
+  <li>Discrete graphics memory: 2 GB or more</li>
+  <li>A USB port</li>
+</ul>
+<h2>Operating system</h2>
+<p>64-bit Windows 10 or Windows 11.</p>
+
+
+<div class="porkms">
+<h2>Animal measurement information</h2>
+<p>These fields are optional. They do not change the image analysis. Every exported row uses the values below.</p>
+<table class="fields">
+  <tr>
+    <th>Slaughter Company</th><td><input type="text" id="metaSlaughter" /></td>
+    <th>Farm Company</th><td><input type="text" id="metaFarm" /></td>
+  </tr>
+  <tr>
+    <th>Operator 1</th><td><input type="text" id="metaOp1" /></td>
+    <th>Operator 2</th><td><input type="text" id="metaOp2" /></td>
+  </tr>
+  <tr>
+    <th>Operator 3</th><td><input type="text" id="metaOp3" /></td>
+    <th>Scanner Brand</th><td><input type="text" id="metaScannerBrand" /></td>
+  </tr>
+  <tr>
+    <th>Scanner Model</th><td><input type="text" id="metaScannerModel" /></td>
+    <th>Breed</th><td><input type="text" id="metaBreed" /></td>
+  </tr>
+  <tr>
+    <th>Gender</th>
+    <td>
+      <select id="metaGender">
+        <option value="">Select</option>
+        <option value="Boar">Boar</option>
+        <option value="Sow">Sow</option>
+        <option value="Barrow">Barrow</option>
+      </select>
+    </td>
+    <th>Weight (kg)</th><td><input type="number" id="metaWeight" step="0.1" /></td>
+  </tr>
+</table>
+</div>
+
+<div class="porkms" id="measure">
+<h2>Meat colour and marbling measurement</h2>
+<p>Use one image or a batch of images. Enter a sample ID so the 45-minute and 24-hour results can be linked. The marbling score is calculated only for 24-hour samples.</p>
+
+<h3>Measurement settings</h3>
+<table class="fields">
+  <tr>
+    <th>Sample ID</th>
+    <td><input type="text" id="measureId" placeholder="Optional; blank uses the file name" /></td>
+    <th>Sample type</th>
+    <td>
+      <select id="sampleTime">
+        <option value="45">45-minute sample</option>
+        <option value="24" selected>24-hour sample</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Colour-score model</th>
+    <td>
+      <select id="calcModel">
+        <option value="NPPC" selected>NPPC</option>
+        <option value="Domestic">Domestic</option>
+        <option value="PCS">PCS</option>
+      </select>
+    </td>
+    <th>Colour calibration</th>
+    <td>
+      <span id="calibStatus">Not calibrated</span>
+      <button type="button" class="form-submit" id="openCalib">Calibrate</button>
+      <button type="button" class="form-submit" id="resetCalib">Reset</button>
+    </td>
+  </tr>
+</table>
+
+<h3>Sample images</h3>
+<p>Click a sample to add it to the imported image list. Click it again to remove it. Set the sample type before measuring.</p>
+<h4>45-minute samples</h4>
+<div class="sample-grid" id="samples45"></div>
+<h4>24-hour samples</h4>
+<div class="sample-grid" id="samples24"></div>
+
+<div class="drop-zone" id="measureDrop">
+  <p class="drop-hint">Click or drag one or more images here</p>
+  <p class="drop-hint">JPG or PNG</p>
+</div>
+<input type="file" id="measureFiles" class="hidden-input" accept="image/*" multiple />
+<div class="preview-grid" id="measurePreview"></div>
+<p><button type="button" class="form-submit" id="measureBtn" disabled="disabled">Start measurement</button></p>
+<div class="note" id="measureStatus" style="display:none"></div>
+
+<h3>Results</h3>
+<div class="history-actions">
+  <button type="button" class="form-submit" id="exportCsv">Export all as CSV</button>
+  <button type="button" class="form-submit" id="clearResults">Clear all results</button>
+</div>
+<div class="table-scroll">
+<table class="fields" id="resultTable">
+  <tr>
+    <th>ID</th><th>Image No.</th>
+    <th>Slaughter Company</th><th>Operator 1</th><th>Operator 2</th><th>Operator 3</th>
+    <th>Scanner Brand</th><th>Scanner Model</th>
+    <th>Farm Company</th><th>Breed</th><th>Gender</th><th>Weight (kg)</th>
+    <th>L</th><th>a</th><th>b</th><th>Colour Score</th>
+    <th>Marbling Score</th>
+    <th>Sample Duration</th><th>Measurement Time</th><th>Scoring Model</th>
+  </tr>
+</table>
+</div>
+
+<h3>Colour calibration</h3>
+<div id="calibPanel" style="display:none">
+  <p>Calibration uses its own image selection below. It does not change which images are measured: Start measurement still processes every imported image.</p>
+
+  <h4>How to calibrate</h4>
+  <ol>
+    <li>Choose the colour-score model and sample duration in Measurement settings first.</li>
+    <li>Import the images with the main image input above.</li>
+    <li>In the Calibration image selection area below, click exactly three images. The click order becomes Image 1, 2 and 3.</li>
+    <li>Click a selected image again to deselect it. More than three images cannot be selected at once.</li>
+    <li>Enter a manual colour score for each of the three selected images. Scores use the range 1 to 6; half points such as 3.5 are allowed.</li>
+    <li>Click Run calibration. The page shows each raw score, the residual and the average offset δb.</li>
+    <li>The δb is saved only for the current model and sample duration. Repeat for the other duration or model if needed.</li>
+    <li>Later measurements with the same model and duration add δb to the raw colour score before rounding.</li>
+  </ol>
+
+  <h4>Calibration image selection</h4>
+  <div class="preview-grid" id="calibChooser"></div>
+  <p>Calibration changes only the colour score. L, a and b are not modified. Recalibrate after changing the scanner, lamp, exposure or colour settings.</p>
+
+  <div id="calibScoreList"></div>
+  <p><button type="button" class="form-submit" id="calibBtn">Run calibration</button></p>
+  <div class="note" id="calibResult" style="display:none"></div>
+</div>
+</div>
+
+</div>
+      </div>
+    </div>
+    <div class="region-sidebar-second"><div>
+      <div id="block-figures">
+        <h2 class="title">Interface figures</h2>
+        <div class="content">
+          <div class="views-row"><div class="views-field-title"><a href="login.html">Log-in window</a></div><a href="login.html"><img src="images/login.png" width="220" alt="Log-in window" /></a></div>
+          <div class="views-row"><div class="views-field-title"><a href="parameters.html">Main window</a></div><a href="parameters.html"><img src="images/main.png" width="220" alt="Main window" /></a></div>
+          <div class="views-row"><div class="views-field-title"><a href="calibration.html">Colour calibration</a></div><a href="calibration.html"><img src="images/cal.png" width="220" alt="Colour calibration" /></a></div>
+          <div class="views-row"><div class="views-field-title"><a href="measure.html">Marbling and fat</a></div><a href="measure.html"><img src="images/marbling.png" width="220" alt="Marbling and intramuscular fat" /></a></div>
+          <div class="views-row"><div class="views-field-title"><a href="export.html">Exported table</a></div><a href="export.html"><img src="images/csv.png" width="220" alt="Exported CSV" /></a></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<div id="footer">
+  <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
+  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+</div>
+<script src="js/site.js"></script>
+<script src="js/opencv.js" async></script>
+<script src="js/imaging-calc.js?v=20261204-17"></script>
+</body>
+</html>
