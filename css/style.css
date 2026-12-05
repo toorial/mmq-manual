@@ -377,3 +377,9 @@ mark { background: #fff3a0; }
   outline: 3px solid #2a7ae2;
   outline-offset: 2px;
 }
+
+
+.average-row {
+  font-weight: bold;
+  background: #f2f2f2;
+}

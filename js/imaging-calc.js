@@ -470,9 +470,70 @@
   }
 
   function refreshMetadata() {
+    renderResultTable();
+  }
+
+  function averageDisplay(values) {
+    const nums = values
+      .filter(v => v !== null && v !== undefined && Number.isFinite(Number(v)))
+      .map(Number);
+    if (!nums.length) return '-';
+    return (nums.reduce((sum, v) => sum + v, 0) / nums.length).toFixed(2);
+  }
+
+  function renderResultTable() {
+    const table = $('resultTable');
+    if (!table) return;
+    while (table.rows.length > 1) table.deleteRow(1);
+
     const meta = getMetadata();
+    const groups = new Map();
     records.forEach(r => {
-      r.metaCells.forEach((td, i) => { td.textContent = meta[i]; });
+      const key = r.id + '|' + r.time + '|' + r.model;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(r);
+    });
+
+    groups.forEach(group => {
+      group.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><input class="row-id" type="text" value="${esc(r.id)}" /></td>
+          <td>${esc(r.fileName)}</td>
+          ${meta.map(v => '<td>' + esc(v) + '</td>').join('')}
+          <td>${r.L.toFixed(2)}</td>
+          <td>${r.a.toFixed(2)}</td>
+          <td>${r.b.toFixed(2)}</td>
+          <td>${r.cs.toFixed(2)}</td>
+          <td>${r.marble === null ? '-' : r.marble.toFixed(2)}</td>
+          <td>${r.imf === null ? '-' : r.imf.toFixed(2)}</td>
+          <td>${r.time === '45' ? '45 min' : '24 h'}</td>
+          <td>${r.measuredAt}</td>
+          <td>${r.model}</td>`;
+        const idInput = tr.querySelector('.row-id');
+        idInput.addEventListener('change', () => {
+          r.id = idInput.value;
+          renderResultTable();
+        });
+        table.appendChild(tr);
+      });
+
+      const tr = document.createElement('tr');
+      tr.className = 'average-row';
+      tr.innerHTML = `
+        <td>${esc(group[0].id)}</td>
+        <td>Average</td>
+        ${meta.map(v => '<td>' + esc(v) + '</td>').join('')}
+        <td>${averageDisplay(group.map(r => r.L))}</td>
+        <td>${averageDisplay(group.map(r => r.a))}</td>
+        <td>${averageDisplay(group.map(r => r.b))}</td>
+        <td>${averageDisplay(group.map(r => r.cs))}</td>
+        <td>${averageDisplay(group.map(r => r.marble))}</td>
+        <td>${averageDisplay(group.map(r => r.imf))}</td>
+        <td>${group[0].time === '45' ? '45 min' : '24 h'}</td>
+        <td></td>
+        <td>${group[0].model}</td>`;
+      table.appendChild(tr);
     });
   }
 
@@ -484,37 +545,12 @@
 
   function addRow(result, id, fileName, time, model) {
     recordSeq++;
-    const table = $('resultTable');
-    const tr = document.createElement('tr');
-    const sampleText = time === '45' ? '45 min' : '24 h';
-    const measuredAt = formatDateTime(new Date());
-    const marbleText = result.marble === null ? '-' : String(result.marble);
-    const imfText = result.imf === null ? '-' : result.imf.toFixed(2);
-    const meta = getMetadata();
-    tr.innerHTML = `
-      <td><input class="row-id" type="text" value="${esc(id)}" /></td>
-      <td>${esc(fileName)}</td>
-      ${meta.map(v => '<td>' + esc(v) + '</td>').join('')}
-      <td>${result.L.toFixed(2)}</td>
-      <td>${result.a.toFixed(2)}</td>
-      <td>${result.b.toFixed(2)}</td>
-      <td>${result.cs.toFixed(1)}</td>
-      <td>${marbleText}</td>
-      <td>${imfText}</td>
-      <td>${sampleText}</td>
-      <td>${measuredAt}</td>
-      <td>${model}</td>`;
-    table.appendChild(tr);
-
-    const idInput = tr.querySelector('.row-id');
-    const tds = Array.from(tr.querySelectorAll('td'));
     const record = {
       seq: recordSeq,
-      idInput: idInput,
+      id: id,
       fileName: fileName,
-      metaCells: tds.slice(2, 12),
       time: time,
-      measuredAt: measuredAt,
+      measuredAt: formatDateTime(new Date()),
       model: model,
       L: result.L, a: result.a, b: result.b,
       cs: result.cs, marble: result.marble, imf: result.imf,
@@ -522,7 +558,8 @@
       processedSrc: result.processedSrc
     };
     records.push(record);
-    addHistoryCard(record, id, sampleText, model);
+    addHistoryCard(record, id, time === '45' ? '45 min' : '24 h', model);
+    renderResultTable();
   }
 
   function addHistoryCard(record, id, sampleText, model) {
@@ -576,7 +613,7 @@
     const meta = getMetadata();
     const groups = new Map();
     records.forEach(r => {
-      const id = r.idInput.value;
+      const id = r.id;
       const key = id + '|' + r.time + '|' + r.model;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(r);
@@ -594,7 +631,7 @@
     groups.forEach(group => {
       group.forEach(r => {
         lines.push([
-          r.idInput.value,
+          r.id,
           r.fileName,
           ...meta,
           r.L.toFixed(2), r.a.toFixed(2), r.b.toFixed(2), r.cs.toFixed(2),
@@ -607,7 +644,7 @@
       });
 
       lines.push([
-        group[0].idInput.value,
+        group[0].id,
         'Average',
         ...meta,
         average(group.map(r => r.L)),
@@ -634,10 +671,9 @@
   function clearResults() {
     if (!records.length) return;
     if (!confirm('Clear all results?')) return;
-    const table = $('resultTable');
-    while (table.rows.length > 1) table.deleteRow(1);
     records.length = 0;
     recordSeq = 0;
+    renderResultTable();
     $('measureHistory').innerHTML = '';
     setStatus('');
   }
@@ -915,7 +951,6 @@
       .forEach(id => {
         const el = $(id);
         if (!el) return;
-        el.addEventListener('input', refreshMetadata);
         el.addEventListener('change', refreshMetadata);
       });
 
