@@ -574,18 +574,55 @@
     const header = 'ID,Image No.,Slaughter Company,Operator 1,Operator 2,Operator 3,Scanner Brand,Scanner Model,Farm Company,Breed,Gender,Weight (kg),L,a,b,Colour Score,Marbling Score,IMF (%),Sample Duration,Measurement Time,Scoring Model';
     const cell = v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
     const meta = getMetadata();
-    const rows = records.map(r => [
-      r.idInput.value,
-      r.fileName,
-      ...meta,
-      r.L.toFixed(2), r.a.toFixed(2), r.b.toFixed(2), r.cs.toFixed(1),
-      r.marble === null ? '' : r.marble,
-      r.imf === null ? '' : r.imf.toFixed(2),
-      r.time === '45' ? '45 min' : '24 h',
-      r.measuredAt,
-      r.model
-    ].map(cell).join(','));
-    const blob = new Blob(['\ufeff' + header + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const groups = new Map();
+    records.forEach(r => {
+      const id = r.idInput.value;
+      const key = id + '|' + r.time + '|' + r.model;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(r);
+    });
+
+    const average = values => {
+      const nums = values
+        .filter(v => v !== null && v !== undefined && Number.isFinite(Number(v)))
+        .map(Number);
+      if (!nums.length) return '';
+      return (nums.reduce((sum, v) => sum + v, 0) / nums.length).toFixed(2);
+    };
+
+    const lines = [header];
+    groups.forEach(group => {
+      group.forEach(r => {
+        lines.push([
+          r.idInput.value,
+          r.fileName,
+          ...meta,
+          r.L.toFixed(2), r.a.toFixed(2), r.b.toFixed(2), r.cs.toFixed(2),
+          r.marble === null ? '' : r.marble.toFixed(2),
+          r.imf === null ? '' : r.imf.toFixed(2),
+          r.time === '45' ? '45 min' : '24 h',
+          r.measuredAt,
+          r.model
+        ].map(cell).join(','));
+      });
+
+      lines.push([
+        group[0].idInput.value,
+        'Average',
+        ...meta,
+        average(group.map(r => r.L)),
+        average(group.map(r => r.a)),
+        average(group.map(r => r.b)),
+        average(group.map(r => r.cs)),
+        average(group.map(r => r.marble)),
+        average(group.map(r => r.imf)),
+        group[0].time === '45' ? '45 min' : '24 h',
+        '',
+        group[0].model
+      ].map(cell).join(','));
+    });
+
+    const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'MMQ_results.csv';
