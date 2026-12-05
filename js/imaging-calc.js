@@ -273,10 +273,11 @@
     if (raw >= 7.5) score = 10;
     else if (raw > 6) score = 6;
     else score = customRound(raw);
+    const imf = Math.round((45.596 * ratio + 1.16423) * 100) / 100;
 
     [smallRgb, smallGray, bw, A, invA, B, C, smallLab, labVec, gtL, ltA10, ltB10, ltA5, ltB5, c1, c2, c3, c4, c5, cond, nz, imageMsmall, imageL, grayL, h1, k3, h2, h3, invH3, j, j1, Cfull, j2full, meat, imageM, imageX, tmpr, vec].forEach(m => { try { m.delete(); } catch (e) {} });
 
-    return { score };
+    return { score, imf, fat };
   }
 
   function colourRaw(model, L, a, b) {
@@ -388,13 +389,33 @@
       : 'δb = ' + parseFloat(stored).toFixed(2) + ' for ' + model + ' / ' + time + 'h';
   }
 
+  function makeProcessedDataUrl(canvas, fat) {
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const src = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const out = new ImageData(new Uint8ClampedArray(src.data), canvas.width, canvas.height);
+    if (fat) {
+      for (let i = 0; i < fat.length; i++) {
+        if (!fat[i]) continue;
+        out.data[i * 4] = 0;
+        out.data[i * 4 + 1] = 255;
+        out.data[i * 4 + 2] = 0;
+        out.data[i * 4 + 3] = 255;
+      }
+    }
+    const c = document.createElement('canvas');
+    c.width = canvas.width;
+    c.height = canvas.height;
+    c.getContext('2d').putImageData(out, 0, 0);
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+
   async function analyseFile(file, model, time) {
     const img = await fileToCanvas(file);
     const c = analyseColour(img.canvas, model);
     const delta = getCalibration(model, time);
     const cs = colourScore(model, c.L, c.a, c.b, delta);
 
-    let marble = null;
+    let marble = null, imf = null, fat = null;
     if (time === '24' && model === 'NPPC') {
       const src = cv.imread(img.canvas);
       const rgb = new cv.Mat();
@@ -402,11 +423,18 @@
       const gray = new cv.Mat();
       cv.cvtColor(rgb, gray, cv.COLOR_RGB2GRAY);
       const mb = marbling(rgb, gray, img.origW, img.origH, img.canvas.width / img.origW);
-      if (mb) { marble = mb.score; }
+      if (mb) { marble = mb.score; imf = mb.imf; fat = mb.fat; }
       src.delete(); rgb.delete(); gray.delete();
     }
 
-    return { L: c.L, a: c.a, b: c.b, cs: cs, marble: marble };
+    const originalSrc = img.canvas.toDataURL('image/jpeg', 0.9);
+    const processedSrc = fat ? makeProcessedDataUrl(img.canvas, fat) : originalSrc;
+
+    return {
+      L: c.L, a: c.a, b: c.b, cs: cs,
+      marble: marble, imf: imf,
+      originalSrc: originalSrc, processedSrc: processedSrc
+    };
   }
 
   const records = [];
@@ -457,6 +485,7 @@
     const sampleText = time === '45' ? '45 min' : '24 h';
     const measuredAt = formatDateTime(new Date());
     const marbleText = result.marble === null ? '—' : String(result.marble);
+    const imfText = result.imf === null ? '—' : result.imf.toFixed(2);
     const meta = getMetadata();
     tr.innerHTML = `
       <td><input class="row-id" type="text" value="${esc(id)}" /></td>
@@ -467,13 +496,15 @@
       <td>${result.b.toFixed(2)}</td>
       <td>${result.cs.toFixed(1)}</td>
       <td>${marbleText}</td>
+      <td>${imfText}</td>
       <td>${sampleText}</td>
       <td>${measuredAt}</td>
       <td>${model}</td>`;
     table.appendChild(tr);
+
     const idInput = tr.querySelector('.row-id');
     const tds = Array.from(tr.querySelectorAll('td'));
-    records.push({
+    const record = {
       seq: recordSeq,
       idInput: idInput,
       metaCells: tds.slice(2, 12),
@@ -481,8 +512,28 @@
       measuredAt: measuredAt,
       model: model,
       L: result.L, a: result.a, b: result.b,
-      cs: result.cs, marble: result.marble
-    });
+      cs: result.cs, marble: result.marble, imf: result.imf,
+      originalSrc: result.originalSrc,
+      processedSrc: result.processedSrc
+    };
+    records.push(record);
+    addHistoryCard(record, id, sampleText, model);
+  }
+
+  function addHistoryCard(record, id, sampleText, model) {
+    const box = $('measureHistory');
+    if (!box) return;
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.innerHTML = '<div class="history-card-title">Result ' + record.seq +
+      ' · ID ' + esc(id) + ' · ' + sampleText + ' · ' + model + '</div>' +
+      '<div class="history-images-row">' +
+      '<div class="history-image-box"><img class="history-thumb" src="' + record.originalSrc +
+      '" alt="Original"><div class="history-image-label">Original</div></div>' +
+      '<div class="history-image-box"><img class="history-marked-thumb" src="' + record.processedSrc +
+      '" alt="Processed"><div class="history-image-label">Processed</div></div>' +
+      '</div>';
+    box.insertBefore(item, box.firstChild);
   }
 
   async function runMeasurement() {
@@ -517,7 +568,7 @@
 
   function exportCsv() {
     if (!records.length) { alert('No results yet.'); return; }
-    const header = 'ID,Image No.,Slaughter Company,Operator 1,Operator 2,Operator 3,Scanner Brand,Scanner Model,Farm Company,Breed,Gender,Weight (kg),L,a,b,Colour Score,Marbling Score,Sample Duration,Measurement Time,Scoring Model';
+    const header = 'ID,Image No.,Slaughter Company,Operator 1,Operator 2,Operator 3,Scanner Brand,Scanner Model,Farm Company,Breed,Gender,Weight (kg),L,a,b,Colour Score,Marbling Score,IMF (%),Sample Duration,Measurement Time,Scoring Model';
     const cell = v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
     const meta = getMetadata();
     const rows = records.map(r => [
@@ -526,6 +577,7 @@
       ...meta,
       r.L.toFixed(2), r.a.toFixed(2), r.b.toFixed(2), r.cs.toFixed(1),
       r.marble === null ? '' : r.marble,
+      r.imf === null ? '' : r.imf.toFixed(2),
       r.time === '45' ? '45 min' : '24 h',
       r.measuredAt,
       r.model
@@ -546,6 +598,7 @@
     while (table.rows.length > 1) table.deleteRow(1);
     records.length = 0;
     recordSeq = 0;
+    $('measureHistory').innerHTML = '';
     setStatus('');
   }
 
