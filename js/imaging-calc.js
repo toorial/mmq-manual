@@ -488,12 +488,12 @@
     const tr = document.createElement('tr');
     const sampleText = time === '45' ? '45 min' : '24 h';
     const measuredAt = formatDateTime(new Date());
-    const marbleText = result.marble === null ? '—' : String(result.marble);
-    const imfText = result.imf === null ? '—' : result.imf.toFixed(2);
+    const marbleText = result.marble === null ? '-' : String(result.marble);
+    const imfText = result.imf === null ? '-' : result.imf.toFixed(2);
     const meta = getMetadata();
     tr.innerHTML = `
       <td><input class="row-id" type="text" value="${esc(id)}" /></td>
-      <td>${recordSeq}</td>
+      <td>${esc(fileName)}</td>
       ${meta.map(v => '<td>' + esc(v) + '</td>').join('')}
       <td>${result.L.toFixed(2)}</td>
       <td>${result.a.toFixed(2)}</td>
@@ -511,6 +511,7 @@
     const record = {
       seq: recordSeq,
       idInput: idInput,
+      fileName: fileName,
       metaCells: tds.slice(2, 12),
       time: time,
       measuredAt: measuredAt,
@@ -547,7 +548,7 @@
 
     const time = $('sampleTime').value;
     const model = $('calcModel').value;
-    const baseId = $('measureId').value.trim();
+    const baseId = $('measureId').value.trim() || '1';
     const btn = $('measureBtn');
     btn.disabled = true;
 
@@ -556,9 +557,7 @@
       setStatus('Processing ' + (i + 1) + ' / ' + files.length + ': ' + file.name);
       try {
         const result = await analyseFile(file, model, time);
-        const stem = file.name.replace(/\.[^.]+$/, '');
-        const id = files.length === 1 && baseId ? baseId : stem;
-        addRow(result, id, file.name, time, model);
+        addRow(result, baseId, file.name, time, model);
       } catch (err) {
         setStatus('Failed on ' + file.name + ': ' + (err && err.message ? err.message : err));
         btn.disabled = false;
@@ -577,7 +576,7 @@
     const meta = getMetadata();
     const rows = records.map(r => [
       r.idInput.value,
-      r.seq,
+      r.fileName,
       ...meta,
       r.L.toFixed(2), r.a.toFixed(2), r.b.toFixed(2), r.cs.toFixed(1),
       r.marble === null ? '' : r.marble,
