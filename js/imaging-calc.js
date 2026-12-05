@@ -377,6 +377,10 @@
     localStorage.setItem(calibrationKey(model, time), String(value));
   }
 
+  function durationLabel(time) {
+    return time === '45' ? '45 min' : '24 h';
+  }
+
   function updateCalibrationStatus() {
     const el = $('calibStatus');
     if (!el) return;
@@ -385,8 +389,8 @@
     const key = calibrationKey(model, time);
     const stored = localStorage.getItem(key);
     el.textContent = stored === null
-      ? 'Not calibrated for ' + model + ' / ' + time + 'h'
-      : 'δb = ' + parseFloat(stored).toFixed(2) + ' for ' + model + ' / ' + time + 'h';
+      ? 'Not calibrated for ' + model + ' / ' + durationLabel(time)
+      : 'δb = ' + parseFloat(stored).toFixed(2) + ' for ' + model + ' / ' + durationLabel(time);
   }
 
   function makeProcessedDataUrl(canvas, fat) {
@@ -654,7 +658,7 @@
       ', manual ' + r.manual.toFixed(2) +
       ', residual ' + r.residual.toFixed(3)
     ).join(' | ') + '  =>  δb = ' + delta.toFixed(3) +
-      ' for ' + model + ' / ' + time + 'h';
+      ' for ' + model + ' / ' + durationLabel(time);
   }
 
   function toggleCalibSelection(index) {
