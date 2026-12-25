@@ -71,7 +71,7 @@
               <input type="submit" value="Log in" class="form-submit" />
             </div>
           </form>
-          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How the login form on this website works.">Reset your password</a></li></ul>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
           <div id="login-msg"></div>
         </div>
       </div>
@@ -84,30 +84,30 @@
         <h1><span>Export</span></h1>
 <div class="page-body">
 
-<p>Export writes the rows that are already in the results table on the <a href="download.html">Download</a> page. Empty the table with Clear all results if you do not want those rows in the file.</p>
+<p>Export writes only folders that have already been measured. In the animal list those folders are shown in red. Other folders are omitted.</p>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/export.png" alt="Export window" />
-Click <b>Export all as CSV</b> above the results table. The browser downloads a CSV file of every row currently shown, including the grouped averages.
+Use <b>Menu File &gt; Data export</b>. The export window lists finished animals. Clear the tick in front of an animal if that animal should be left out of the file. Click <b>Save export</b>.
 </td></tr></table>
-<p>The file is saved to the browser download folder. There is no fixed path on drive D:. Export again after a new measurement if you want the extra rows included.</p>
-<div class="fig-block"><img src="images/export-ok.png" alt="Export succeeded" /><div class="caption">Fig. 37. The CSV file after it has been downloaded.</div></div>
+<p>The file is written to the folder chosen when the information template was saved. The default folder is <b>D:\Meat_Quality_Output</b>. If that folder does not exist, MMQ creates it on drive D:.</p>
+<div class="fig-block"><img src="images/export-ok.png" alt="Export succeeded" /><div class="caption">Fig. 37. Confirmation after the CSV file has been written.</div></div>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/close-tip.png" alt="Reminder to export before closing" />
-If you close or refresh the page without exporting, the rows on the page are lost. Export the table before you leave the page (Fig. 38).
+If you close the program without exporting, or you hit the close button by mistake, MMQ asks you to export before it quits (Fig. 38).
 </td></tr></table>
-<div class="fig-block"><img src="images/export-path.png" alt="Export folder" /><div class="caption">Fig. 39. The file goes to the browser download folder.</div></div>
+<div class="fig-block"><img src="images/export-path.png" alt="Export folder" /><div class="caption">Fig. 39. Default export location on drive D:.</div></div>
 <div class="fig-block"><img src="images/csv.png" alt="Exported CSV" /><div class="caption">Fig. 40. Opened CSV file.</div></div>
 <h2>Columns</h2>
 <ul>
-  <li>Column 1 is the Sample ID typed in Measurement settings.</li>
-  <li>Column 2 is the image name.</li>
-  <li>Further columns hold the optional sample information and the measured values.</li>
-  <li>Sample Duration distinguishes a <b>45 min</b> sample from a <b>24 h</b> sample.</li>
-  <li>Scoring Model notes which colour-score model was used.</li>
-  <li>Grouped average rows follow the images that share the same ID, duration and model.</li>
-  <li>Optional fields such as slaughter company and operators are copied onto every row from the form above the table.</li>
+  <li>Column 1 is the animal ID typed in the information table (the ear-tag column in the manual).</li>
+  <li>Column 2 is the image number.</li>
+  <li>Further columns hold the image record and the measured values.</li>
+  <li>A remark distinguishes a <b>45min</b> sample from a <b>24h</b> sample.</li>
+  <li>The colour-score column notes which scoring model was used.</li>
+  <li>The last row is the average of the accepted images.</li>
+  <li>An image that was not accepted is marked and is not part of that average.</li>
 </ul>
-<p>The <a href="MMQ-user-manual.pdf">PDF manual</a> is linked from this website. Measurement itself stays on the Download page.</p>
+<p><b>Menu Help &gt; User guide</b> opens the packaged guide, the same document as the <a href="MMQ-user-manual.pdf">PDF manual</a> shipped with the program.</p>
 
 </div>
       </div>
@@ -128,7 +128,7 @@ If you close or refresh the page without exporting, the rows on the page are los
 </div>
 <div id="footer">
   <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
-  <p style="text-align:center;">Developers, as named in the user manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
 </div>
 <script src="js/site.js"></script>
 </body>

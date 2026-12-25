@@ -71,7 +71,7 @@
               <input type="submit" value="Log in" class="form-submit" />
             </div>
           </form>
-          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How the login form on this website works.">Reset your password</a></li></ul>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
           <div id="login-msg"></div>
         </div>
       </div>
@@ -84,37 +84,37 @@
         <h1><span>How to use MMQ?</span></h1>
 <div class="page-body">
 
-<p><b>Open the page</b><br />
-Open this website in a current browser. Measurement runs on the <a href="download.html">Download</a> page. You do not install a program. The printed guide is the <a href="MMQ-user-manual.pdf">user manual (PDF)</a>.<br /></p>
+<p><b>Installation</b><br />
+Use a 64-bit Windows 10 or Windows 11 PC that meets the <a href="download.html">hardware list</a>. Run <b>MMQ Determination Software.exe</b> as administrator. The printed guide is the <a href="MMQ-user-manual.pdf">user manual (PDF)</a>.<br /></p>
 <hr />
 <p><b>Work in this order</b></p>
 <ol class="toc">
-  <li><a href="login.html">Log in</a> with the form in the left column if you need to.</li>
-  <li><a href="parameters.html">Set the sample ID, the model and the sample type</a>. Marbling and IMF need the 24-hour setting.</li>
-  <li><a href="imaging.html">Fill in the optional sample information and import images</a>.</li>
+  <li><a href="login.html">Log in</a>, or recover or change the password.</li>
+  <li><a href="parameters.html">Set the mode, the model and the time</a>. Marbling and IMF need the 24-hour setting.</li>
+  <li><a href="imaging.html">Create an information template and import image folders</a>.</li>
   <li><a href="calibration.html">Calibrate the meat-colour score</a> if you want to. This step can be skipped.</li>
-  <li><a href="measure.html">Measure</a> by clicking Start measurement.</li>
-  <li><a href="export.html">Export</a> the result table as CSV.</li>
+  <li><a href="measure.html">Measure</a> one image, a manual batch, or an automatic batch.</li>
+  <li><a href="export.html">Export</a> the finished rows to CSV.</li>
 </ol>
-<div class="fig-block"><img src="images/main.png" alt="Main window" /><div class="caption">The measurement page: sample information, settings, imported images and results.</div></div>
+<div class="fig-block"><img src="images/main.png" alt="Main window" /><div class="caption">The main window: animal list, information table, image panes and results.</div></div>
 <hr />
-<p><b>Page map</b><br />
-<b>Animal measurement information</b> — optional fields copied into every exported row.<br />
-<b>Measurement settings</b> — sample ID, sample type, colour-score model and calibration.<br />
-<b>Sample images</b> — click a sample, or drag JPG or PNG files onto the page.<br />
-<b>Start measurement</b> — processes every imported image in the browser.<br />
-<b>Results</b> — the result table, with Export all as CSV.</p>
+<p><b>Menu map</b><br />
+<b>File</b> — species, new information template, data export.<br />
+<b>Tools</b> — measurement mode, measurement model, import folder.<br />
+<b>Measurement time</b> — 45-minute sample or 24-hour sample.<br />
+<b>Meat-colour calibration</b> — optional colour-score calibration.<br />
+<b>Help &gt; User guide</b> — opens the packaged user guide.</p>
 <hr />
-<p><b>Measurement page</b><br />
-Colour, marbling and intramuscular fat are measured on the <a href="download.html#porkms">Download</a> page. Images stay in the browser and are not uploaded.</p>
+<p><b>Online marbling</b><br />
+For a browser-only fat-ratio grade, use <a href="download.html#porkms">PorkMS</a> instead of the desktop program. Its grades are not NPPC 6-point scores.</p>
 <div class="note">
-<p>Five rules from the measurement page:</p>
+<p>Five rules from the measurement chapter:</p>
 <ol>
-  <li>Set the sample type and the colour-score model before you click Start measurement. Marbling score and IMF are filled in only for a 24-hour sample with the NPPC model.</li>
-  <li>Click a sample image to add it to the imported list. Click it again to remove it.</li>
-  <li>Colour calibration is optional. The offset δb is saved only for the current model and sample duration.</li>
-  <li>Each run appends rows to the results table. Use Clear all results when you want an empty table.</li>
-  <li>Export all as CSV downloads every row currently shown, including the grouped averages.</li>
+  <li>If you change the mode, the model or the time after a result has been calculated, MMQ clears that result. Measure the folder again.</li>
+  <li>A folder that has already been measured is shown again, with its saved numbers, when you tick it.</li>
+  <li>Finished folders are shown in red.</li>
+  <li>Delete a folder from the animal list when you want its saved data and pictures removed.</li>
+  <li>Untick <b>Accepted</b> for an image if that image should stay out of the average. The export file marks it.</li>
 </ol>
 </div>
 
@@ -137,7 +137,7 @@ Colour, marbling and intramuscular fat are measured on the <a href="download.htm
 </div>
 <div id="footer">
   <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
-  <p style="text-align:center;">Developers, as named in the user manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
 </div>
 <script src="js/site.js"></script>
 </body>

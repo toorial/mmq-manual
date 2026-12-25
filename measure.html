@@ -71,7 +71,7 @@
               <input type="submit" value="Log in" class="form-submit" />
             </div>
           </form>
-          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How the login form on this website works.">Reset your password</a></li></ul>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
           <div id="login-msg"></div>
         </div>
       </div>
@@ -84,44 +84,44 @@
         <h1><span>Measurement</span></h1>
 <div class="page-body">
 
-<p>On the <a href="download.html">Download</a> page, add images to the imported list. MMQ strips non-meat colours from each image in the browser and writes the results into the table.</p>
-<div class="fig-block"><img src="images/preview.png" alt="Images loaded into the preview panes" /><div class="caption">Fig. 27. Imported images shown in the preview before measurement.</div></div>
+<p>Tick one folder in the animal list. MMQ strips non-meat colours from the first three images and shows them in the image panes.</p>
+<div class="fig-block"><img src="images/preview.png" alt="Images loaded into the preview panes" /><div class="caption">Fig. 27. First images of a folder after background removal.</div></div>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/too-many.png" alt="More than three images" />
-You can import one image or several. Processed pictures are shown in the measurement history on the same page. They are not written to a folder on disk.
+If the folder holds more than three images, a notice is shown (Fig. 28). Processed pictures can be inspected in the <b>measure_image</b> folder beside the executable.
 </td></tr></table>
 <hr />
-<h2>One image</h2>
+<h2>Single manual measurement</h2>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/single.png" alt="Single manual measurement" />
-Click one sample thumbnail, or drop one file onto the page, then click <b>Start measurement</b>. L*, a*, b* and the colour score are written into a new row. On the 45-minute setting the marbling and fat cells stay empty.
+Click one preview image, then click <b>Single manual measurement</b>. L*, a*, b* and the colour score are written into that image's column. On the 45-minute setting the marbling and fat cells stay empty.
 </td></tr></table>
-<h2>Several images</h2>
+<h2>Multiple manual measurement</h2>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/batch.png" alt="Multiple manual measurement" />
-Click more than one sample, or drop several JPG or PNG files, then click <b>Start measurement</b>. Each imported image is filled in as its own row.
+Select more than one preview image, then click <b>Multiple manual measurement</b>. Each selected image is filled in.
 </td></tr></table>
-<h2>Batch from the drop zone</h2>
-<p>Click the drop zone, or drag files onto it. Start measurement processes every file in the imported list. When the run ends, the results table and the measurement history show the new rows. Click <b>Clear all results</b> if you want an empty table before the next run.</p>
-<div class="fig-block"><img src="images/progress.png" alt="Progress" /><div class="caption">Fig. 31. Status while images are being measured in the browser.</div></div>
-<div class="fig-block"><img src="images/done.png" alt="Batch finished" /><div class="caption">Fig. 32. The run has finished.</div></div>
-<div class="fig-block"><img src="images/auto.png" alt="Automatic batch result" /><div class="caption">Fig. 33. Results table after a batch measurement.</div></div>
-<div class="fig-block"><img src="images/folder4.png" alt="Another folder's saved result" /><div class="caption">Fig. 34. Earlier rows stay in the table until you clear them.</div></div>
+<h2>Multiple automatic measurement</h2>
+<p>Tick the folders you want, or click <b>Select all</b>, then click <b>Multiple automatic measurement</b>. The progress window stays open until the batch ends. The main window then shows the last folder. Click another folder in the list to see its numbers. Finished folders are drawn in red.</p>
+<div class="fig-block"><img src="images/progress.png" alt="Progress" /><div class="caption">Fig. 31. Progress while a batch is running.</div></div>
+<div class="fig-block"><img src="images/done.png" alt="Batch finished" /><div class="caption">Fig. 32. The batch has finished.</div></div>
+<div class="fig-block"><img src="images/auto.png" alt="Automatic batch result" /><div class="caption">Fig. 33. Main window after automatic measurement.</div></div>
+<div class="fig-block"><img src="images/folder4.png" alt="Another folder's saved result" /><div class="caption">Fig. 34. Open any finished folder to see the numbers stored for it.</div></div>
 <hr />
 <h2>Marbling score and intramuscular fat</h2>
-<p>Switch <b>Sample type</b> to <b>24-hour sample</b> and keep the colour-score model on <b>NPPC</b>, then click Start measurement. The marbling score and the fat content are filled in. The table groups rows by sample ID, sample duration and model, and shows an average for each group.</p>
+<p>Switch <b>Measurement time</b> to <b>24-hour sample</b>, then measure again with any of the three modes. The marbling score and the fat content are filled in. The result columns also record whether each image is accepted. An image that is not accepted is left out of the average and is marked in the export file.</p>
 <div class="fig-block"><img src="images/marbling.png" alt="Marbling and intramuscular fat" /><div class="caption">Fig. 35. Marbling score and intramuscular fat on the 24-hour setting.</div></div>
 <div class="note">
 <p>Keep these rules in mind:</p>
 <ol>
-  <li>Set the sample type and the model before you measure. New rows use the settings selected at that moment.</li>
-  <li>Click a sample thumbnail again to remove it from the imported list.</li>
-  <li>Each run appends rows; it does not replace the table.</li>
-  <li>Clear all results removes the table and the history on this page.</li>
-  <li>Averages are calculated for rows that share the same ID, duration and model.</li>
+  <li>Changing mode, model or time clears results already shown for the folder.</li>
+  <li>Tick a measured folder again and the saved numbers come back.</li>
+  <li>Measured folders use red text.</li>
+  <li>Deleting the folder from the animal list deletes its saved data and pictures.</li>
+  <li>Only accepted images enter the average.</li>
 </ol>
 </div>
-<p>Download the table from <a href="export.html">Export</a>.</p>
+<p>Export the red (finished) folders from <a href="export.html">Export</a>.</p>
 
 </div>
       </div>
@@ -142,7 +142,7 @@ Click more than one sample, or drop several JPG or PNG files, then click <b>Star
 </div>
 <div id="footer">
   <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
-  <p style="text-align:center;">Developers, as named in the user manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
 </div>
 <script src="js/site.js"></script>
 </body>

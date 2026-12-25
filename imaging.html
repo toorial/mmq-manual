@@ -71,7 +71,7 @@
               <input type="submit" value="Log in" class="form-submit" />
             </div>
           </form>
-          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How the login form on this website works.">Reset your password</a></li></ul>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
           <div id="login-msg"></div>
         </div>
       </div>
@@ -84,58 +84,58 @@
         <h1><span>Taking images</span></h1>
 <div class="page-body">
 
-<p>MMQ measures images that you import on the <a href="download.html">Download</a> page. Use a cross-section image of one sample per file. Type the Sample ID in Measurement settings; that ID is the first column of the exported CSV file.</p>
+<p>MMQ measures images that have already been stored in folders. One folder should hold the images of one animal. The program reads the folder name into the animal list. Put the animal ID in the information table; that ID is the first column of the exported CSV file.</p>
 <h2>What to prepare</h2>
 <ul>
-  <li>Use a cross-section image of the meat sample. The page removes colours outside the meat before measurement. Processed copies are shown in the measurement history on the same page.</li>
-  <li>You can import one image or several. Click a sample thumbnail, or drop JPG or PNG files onto the page. See <a href="measure.html">Measurement</a>.</li>
-  <li>Colour calibration needs exactly three imported images. Click those three in the calibration selection. See <a href="calibration.html">Calibration</a>.</li>
-  <li>Collect a 45-minute sample, a 24-hour sample, or both. Marbling score and intramuscular fat are available only when the sample type is set to the 24-hour sample.</li>
-  <li>The measurement form accepts JPG and PNG. You can drop a file onto the upload area. See <a href="download.html#porkms">the measurement page</a>.</li>
+  <li>Use a cross-section image of the meat sample. The program removes colours outside the meat before measurement and keeps the processed copies in the <b>measure_image</b> folder next to the executable.</li>
+  <li>For ordinary measurement the main window shows the first three images in the folder. If the folder contains more than three images, the program shows a notice. See <a href="measure.html">Measurement</a>.</li>
+  <li>Colour calibration needs a folder with at least two images. A folder with only one image is rejected. See <a href="calibration.html">Calibration</a>.</li>
+  <li>Collect a 45-minute sample, a 24-hour sample, or both. Marbling score and intramuscular fat are available only when the measurement time is set to the 24-hour sample.</li>
+  <li>PorkMS, in the browser, accepts JPG and PNG. You can drop a file onto the upload area. See <a href="download.html#porkms">PorkMS</a>.</li>
 </ul>
 <hr />
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/menu-file.png" alt="File menu" />
-<b>Fill in the sample information</b><br />
-On the Download page, use <b>Animal measurement information</b>. These fields are optional. They do not change the image analysis. Every exported row uses the values on the form.
+<b>Choose the species and open a template</b><br />
+Use <b>Menu File</b>. The species defaults to pig. Choose cattle, sheep or chicken here when that is the sample. Then use <b>New information template</b>. A template picker opens. Saved templates are listed from <b>D:\Meat_Quality_Templates</b>.
 </td></tr></table>
-<div class="fig-block"><img src="images/template-pick.png" alt="Template picker" /><div class="caption">Fig. 13. Sample information is typed on the measurement page.</div></div>
+<div class="fig-block"><img src="images/template-pick.png" alt="Template picker" /><div class="caption">Fig. 13. Template picker.</div></div>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/template.png" alt="Information template" />
-<b>Fill in the fields</b><br />
-If the breed you need is not in the list, type it. Gender is chosen from Boar, Sow or Barrow. Leave a field blank when you do not have that value.
+<b>Fill in the template</b><br />
+If the breed you need is not in the list, type it. <b>Save</b> stores the template so it appears in the picker later. <b>Confirm</b> also stores it and sends the fields into the animal information table on the main window.
 </td></tr></table>
-<div class="fig-block"><img src="images/info.png" alt="Animal information table" /><div class="caption">Fig. 15. Animal measurement information on the page.</div></div>
-<p>Fields on the animal measurement information form:</p>
+<div class="fig-block"><img src="images/info.png" alt="Animal information table" /><div class="caption">Fig. 15. Animal information table after a template is applied.</div></div>
+<p>Fields on the animal information table:</p>
 <table class="fields">
   <tr><th>Field</th><th>Role</th></tr>
-  <tr><td>Sample ID</td><td>Sample identifier in Measurement settings. Written as the first column of the CSV file.</td></tr>
-  <tr><td>Slaughter Company</td><td>Plant or laboratory name.</td></tr>
+  <tr><td>ID</td><td>Animal identifier. Written as the first column of the CSV file (the ear-tag / ID column described in the manual).</td></tr>
+  <tr><td>Slaughterhouse</td><td>Plant or laboratory name.</td></tr>
   <tr><td>Operator 1, 2 and 3</td><td>People who made the measurement.</td></tr>
-  <tr><td>Scanner Brand and Scanner Model</td><td>Device used to capture the image.</td></tr>
-  <tr><td>Farm Company</td><td>Farm or company that raised the animal.</td></tr>
+  <tr><td>Scanner brand and model</td><td>Device used to capture the image.</td></tr>
+  <tr><td>Breeding company</td><td>Farm or company that raised the animal.</td></tr>
   <tr><td>Breed</td><td>Breed name. Free text is allowed.</td></tr>
-  <tr><td>Gender</td><td>Sex of the animal.</td></tr>
-  <tr><td>Weight (kg)</td><td>Body weight at measurement.</td></tr>
-  <tr><td>L, a, b</td><td>Colour values calculated from the imported image.</td></tr>
-  <tr><td>Colour Score</td><td>Colour score from the selected model, after any saved δb.</td></tr>
-  <tr><td>Marbling Score</td><td>Marbling score on a 24-hour NPPC measurement.</td></tr>
-  <tr><td>IMF (%)</td><td>Intramuscular fat on a 24-hour NPPC measurement.</td></tr>
+  <tr><td>Sex</td><td>Sex of the animal.</td></tr>
+  <tr><td>Live weight (kg)</td><td>Body weight at measurement.</td></tr>
+  <tr><td>L*, a*, b* (general, 45-minute sample)</td><td>Reference colour values for the 45-minute sample.</td></tr>
+  <tr><td>Meat colour score (NPPC, 6-point)</td><td>Reference colour score on the NPPC 6-point scale.</td></tr>
+  <tr><td>Marbling score (NPPC, 6-point)</td><td>Reference marbling score on the NPPC 6-point scale.</td></tr>
+  <tr><td>Intramuscular fat (%)</td><td>Reference IMF on the general scale.</td></tr>
 </table>
 <hr />
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/folder.png" alt="Folder picker" />
-<b>Import images</b><br />
-Click a sample under 45-minute samples or 24-hour samples, or click the drop zone and choose JPG or PNG files. You can also drag files onto the drop zone. The preview lists every imported image.
+<b>Import image folders</b><br />
+Use <b>Menu Tools &gt; Import folder</b>. Select one folder, or hold Ctrl and select several, then confirm. The folders appear in the animal list. The status bar counts imported animals and imported images.
 </td></tr></table>
-<div class="fig-block"><img src="images/list.png" alt="Animal list" /><div class="caption">Fig. 17. Imported image list after files have been added.</div></div>
+<div class="fig-block"><img src="images/list.png" alt="Animal list" /><div class="caption">Fig. 17. Animal list after folders have been imported.</div></div>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/del-ask.png" alt="Confirm deletion" />
-<b>Remove an image</b><br />
-Click a selected sample thumbnail again to remove it from the imported list. To clear measured rows, use <b>Clear all results</b> above the results table.
+<b>Remove a folder</b><br />
+Select a folder and click <b>Delete</b>. Confirm the prompt. <b>Select all</b> followed by <b>Delete</b> removes every imported folder. Deleting a folder also deletes measurement data and pictures that MMQ stored for it.
 </td></tr></table>
-<div class="fig-block"><img src="images/del-done.png" alt="Folder removed" /><div class="caption">Fig. 19. The imported list after an image has been removed.</div></div>
-<p>The next step is <a href="parameters.html">Parameters</a>, if sample ID, model and sample type are not set yet, then <a href="measure.html">Measurement</a>.</p>
+<div class="fig-block"><img src="images/del-done.png" alt="Folder removed" /><div class="caption">Fig. 19. The animal list after a folder has been deleted.</div></div>
+<p>The next step is <a href="parameters.html">Parameters</a>, if mode, model and time are not set yet, then <a href="measure.html">Measurement</a>.</p>
 
 </div>
       </div>
@@ -156,7 +156,7 @@ Click a selected sample thumbnail again to remove it from the imported list. To 
 </div>
 <div id="footer">
   <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
-  <p style="text-align:center;">Developers, as named in the user manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
 </div>
 <script src="js/site.js"></script>
 </body>
