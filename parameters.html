@@ -71,7 +71,7 @@
               <input type="submit" value="Log in" class="form-submit" />
             </div>
           </form>
-          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How the login form on this website works.">Reset your password</a></li></ul>
           <div id="login-msg"></div>
         </div>
       </div>
@@ -84,35 +84,35 @@
         <h1><span>Parameters</span></h1>
 <div class="page-body">
 
-<p>After login the main window opens. Three settings are required before a sample is measured: measurement mode, measurement model and measurement time.</p>
-<div class="fig-block"><img src="images/main.png" alt="Main window" /><div class="caption">Fig. 7. Main window. Menus: File, Tools, Measurement time, Meat-colour calibration, Help.</div></div>
-<p>The status bar under the four panes reports the species, how many animals and images were imported, the mode, the model, how many animals have been measured, the time setting, and the data path. Defaults on a new session are: species pig, mode single manual measurement, model NPPC, time 45-minute sample, path <b>D:\Meat_Quality_Output</b>.</p>
+<p>Open the <a href="download.html">Download</a> page. Three settings are required before a sample is measured: sample ID, colour-score model and sample type.</p>
+<div class="fig-block"><img src="images/main.png" alt="Main window" /><div class="caption">Fig. 7. Measurement page. Sections: animal information, measurement settings, sample images, results.</div></div>
+<p>The Measurement settings block holds Sample ID, Sample type, Colour-score model and Colour calibration. Defaults on a new page load are: sample ID 1, sample type 24-hour sample, model NPPC, calibration not set.</p>
 <hr />
-<h2>Measurement mode</h2>
+<h2>How images are measured</h2>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/menu-tool.png" alt="Tools menu" />
 <img class="floatshot" src="images/mode.png" alt="Measurement mode" />
-Use <b>Menu Tools &gt; Measurement mode</b>. The default is <b>Single manual measurement</b>.
+On the measurement page, import one image or several, then click <b>Start measurement</b>. Every imported image is processed in the browser.
 </td></tr></table>
 <ul>
-  <li><b>Single manual measurement.</b> Click one image, then click the single-measurement button. The numbers appear in that image's column.</li>
-  <li><b>Multiple manual measurement.</b> Select several images, then click the batch-manual button.</li>
-  <li><b>Multiple automatic measurement.</b> After the folders are imported, tick the folders you want, or click <b>Select all</b>, then click the automatic batch button. A progress window runs until every selected folder is finished.</li>
+  <li><b>One sample image.</b> Click a thumbnail under Sample images to add it, then click Start measurement. The numbers appear as a row in the results table.</li>
+  <li><b>Several sample images.</b> Click each thumbnail you need. Click a selected thumbnail again to remove it, then click Start measurement.</li>
+  <li><b>Your own files.</b> Click the drop zone, or drag JPG or PNG files onto it. Start measurement processes every file in the imported list.</li>
 </ul>
 <hr />
 <h2>Measurement model</h2>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/model.png" alt="Measurement model" />
-Use <b>Menu Tools &gt; Measurement model</b>. The default is the <b>NPPC</b> model. A different model produces different scores. The information table labels meat colour and marbling as NPPC 6-point scores when that model is in use.
+Use <b>Colour-score model</b> in Measurement settings. The default is the <b>NPPC</b> model. A different model produces different scores. Choose NPPC, Domestic or PCS before you measure.
 </td></tr></table>
 <hr />
 <h2>Measurement time</h2>
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/time.png" alt="Measurement time" />
-Use <b>Menu Measurement time</b>. The default is <b>45-minute sample</b>. Choose <b>24-hour sample</b> when you need the marbling score and the intramuscular fat content. Those two results are not produced on the 45-minute setting.
+Use <b>Sample type</b> in Measurement settings. Choose <b>24-hour sample</b> when you need the marbling score and the intramuscular fat content. Those two results are produced on the 24-hour setting with the NPPC model. They are not produced on the 45-minute setting.
 </td></tr></table>
-<div class="note">Changing the mode, the model or the time after a folder has been measured clears the numbers for that folder. Measure it again.</div>
-<p>Continue with <a href="imaging.html">Taking images</a> if the template and folders are not loaded yet.</p>
+<div class="note">Changing the model or the sample type does not remove rows already in the table. New measurements use the settings that are selected when you click Start measurement.</div>
+<p>Continue with <a href="imaging.html">Taking images</a> if the sample information and images are not ready yet.</p>
 
 </div>
       </div>
@@ -133,7 +133,7 @@ Use <b>Menu Measurement time</b>. The default is <b>45-minute sample</b>. Choose
 </div>
 <div id="footer">
   <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
-  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+  <p style="text-align:center;">Developers, as named in the user manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
 </div>
 <script src="js/site.js"></script>
 </body>

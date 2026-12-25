@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var box = document.getElementById("login-msg");
     if (name === "admin" && pass === "1") {
       box.className = "messages";
-      box.textContent = "Initial desktop account from the manual: admin / 1. This form only checks that pair. Measurement still runs in MMQ Determination Software.exe on Windows.";
+      box.textContent = "Logged in with the initial account admin / 1. Measurement runs on this website: open the Download page, import images and click Start measurement.";
     } else {
       box.className = "messages error";
       box.textContent = "Unrecognized username or password.";

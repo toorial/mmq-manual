@@ -71,7 +71,7 @@
               <input type="submit" value="Log in" class="form-submit" />
             </div>
           </form>
-          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How password recovery works in the desktop software.">Reset your password</a></li></ul>
+          <ul class="sidebar-extra"><li><a href="login.html#recover" title="How the login form on this website works.">Reset your password</a></li></ul>
           <div id="login-msg"></div>
         </div>
       </div>
@@ -84,25 +84,25 @@
         <h1><span>Colour calibration</span></h1>
 <div class="page-body">
 
-<p>Meat-colour calibration can be skipped. When the program opens it may show a reminder that calibration has not been done.</p>
-<div class="fig-block"><img src="images/cal-tip.png" alt="Calibration reminder" /><div class="caption">Fig. 20. Reminder to calibrate the meat-colour score.</div></div>
+<p>Meat-colour calibration can be skipped. The measurement page shows <b>Not calibrated</b> until you run it. Click <b>Calibrate</b> in Measurement settings when you want to open the calibration block.</p>
+<div class="fig-block"><img src="images/cal-tip.png" alt="Calibration reminder" /><div class="caption">Fig. 20. Reminder that the colour score has not been calibrated.</div></div>
 <hr />
 <table class="helpshot"><tr><td>
 <img class="floatshot" src="images/cal-warn.png" alt="Folder needs two images" />
 <b>Start a calibration</b><br />
-In the animal list, select a folder that contains at least two images. A folder with a single image is rejected (Fig. 21). Then use <b>Menu Meat-colour calibration</b>. MMQ calculates L*, a* and b* and places them in the calibration window.
+Choose the colour-score model and the sample type first. Import images with the main image input. In Calibration image selection, click exactly three images. The click order becomes Image 1, 2 and 3.
 </td></tr></table>
-<div class="fig-block"><img class="fig-cal" src="images/cal.png" alt="Colour calibration window" /><div class="caption">Fig. 22. Calibration window with L*, a* and b* filled in.</div></div>
-<p>Type a manual colour score for each image. You choose whether that score is included in the average. Click <b>Overall calibration</b>. The window then shows the mean of the images that received a valid score.</p>
-<div class="fig-block"><img src="images/cal-result.png" alt="Calibration result" /><div class="caption">Fig. 23. Means after overall calibration. A smaller standard deviation of b (δb) means a more precise colour score.</div></div>
-<div class="note">The standard deviation of b is the figure the manual uses to judge how precise the colour-score calculation is. A smaller δb means a more precise colour model.</div>
+<div class="fig-block"><img class="fig-cal" src="images/cal.png" alt="Colour calibration window" /><div class="caption">Fig. 22. Calibration block after three images have been selected.</div></div>
+<p>Type a manual colour score for each of the three images. Scores use the range 1 to 6; half points such as 3.5 are allowed. Click <b>Run calibration</b>. The page then shows each raw score, the residual and the average offset δb.</p>
+<div class="fig-block"><img src="images/cal-result.png" alt="Calibration result" /><div class="caption">Fig. 23. Result after calibration. A smaller offset δb means a closer match to the manual scores.</div></div>
+<div class="note">The offset δb is added to the raw colour score on later measurements that use the same model and sample duration. L, a and b are not modified. Recalibrate after changing the scanner, lamp, exposure or colour settings.</div>
 <hr />
-<h2>Cumulative calibration</h2>
-<p>You can calibrate one folder, or you can accumulate several folders.</p>
-<div class="fig-block"><img src="images/cal-mode.png" alt="Calibration mode" /><div class="caption">Fig. 24. Choose single-folder calibration or cumulative calibration.</div></div>
-<p>In cumulative mode the program keeps the result of the first folder. The next folder is calibrated onward from that result, and the window shows the accumulated values.</p>
-<div class="fig-block"><img src="images/cal-acc.png" alt="Cumulative calibration in progress" /><div class="caption">Fig. 25. Cumulative calibration carried from the previous folder.</div></div>
-<div class="fig-block"><img src="images/cal-acc-result.png" alt="Cumulative calibration result" /><div class="caption">Fig. 26. Result after more than one folder has been accumulated.</div></div>
+<h2>Saved calibration</h2>
+<p>The δb is saved only for the current model and sample duration. Repeat the steps for the other duration or model if needed. Click <b>Reset</b> to clear the saved offset for the settings now selected.</p>
+<div class="fig-block"><img src="images/cal-mode.png" alt="Calibration mode" /><div class="caption">Fig. 24. Calibration stays tied to the model and sample type chosen in Measurement settings.</div></div>
+<p>Click a selected image again to deselect it. More than three images cannot be selected at once. Calibration uses its own image selection; Start measurement still processes every imported image.</p>
+<div class="fig-block"><img src="images/cal-acc.png" alt="Cumulative calibration in progress" /><div class="caption">Fig. 25. Three images selected for the current model and duration.</div></div>
+<div class="fig-block"><img src="images/cal-acc-result.png" alt="Cumulative calibration result" /><div class="caption">Fig. 26. δb stored for later measurements with the same settings.</div></div>
 <p>When calibration is finished, or if you skip it, go on to <a href="measure.html">Measurement</a>.</p>
 
 </div>
@@ -124,7 +124,7 @@ In the animal list, select a folder that contains at least two images. A folder 
 </div>
 <div id="footer">
   <p style="text-align:center;">Multifunctional Meat Quality Determination Software (MMQ), Version 1.0. © 2025 Nanjing Agricultural University.</p>
-  <p style="text-align:center;">Developers, as named in the software manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
+  <p style="text-align:center;">Developers, as named in the user manual: Ji Qiunan, Liu Zedan, Wan Ziming, Zhao Sanqin and Wu Wangjun.</p>
 </div>
 <script src="js/site.js"></script>
 </body>
